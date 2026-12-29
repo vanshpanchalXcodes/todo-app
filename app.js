@@ -8,7 +8,27 @@ function render() {
   list.textContent = "";
   tasks.forEach((task) => {
     const li = document.createElement("li");
-    li.textContent = task.text;
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.done;
+    checkbox.addEventListener("change", () => {
+      task.done = checkbox.checked;
+      render();
+    });
+
+    const span = document.createElement("span");
+    span.textContent = task.text;
+    if (task.done) span.style.textDecoration = "line-through";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", () => {
+      tasks = tasks.filter((t) => t.id !== task.id);
+      render();
+    });
+
+    li.append(checkbox, span, deleteButton);
     list.appendChild(li);
   });
 }
